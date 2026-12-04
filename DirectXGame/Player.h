@@ -17,7 +17,7 @@ public:
 	enum Corner { kRightBottom, kLeftBottom, kRightTop, kLeftTop, kNumCorner };
 
 	/// 初期化
-	void Initialize(Model* model, Camera* camera, const Vector3& position);
+	void Initialize(Model* model, Camera* camera, const Vector3& position, Model* attackModel, Camera* attackCamera,const Vector3& attackPosition);
 
 	/// 更新
 	void Update();
@@ -97,6 +97,14 @@ private:
 
 	// 02_08 スライド27枚目 壁接触している場合の処理
 	void UpdateOnWall(const CollisionMapInfo& info);
+
+	void Attack();
+	bool isAttack_ = false;
+	WorldTransform attackWorldTransform_;
+	Model* attackModel_ = nullptr;
+	Camera* attackCamera_ = nullptr;
+	Vector3 attackPosition_ = {};
+	float attackSpeed_ = 0.15f;
 
 	// 02_08スライド16枚目 着地時の速度減衰率
 	static inline const float kAttenuationLanding = 0.0f;

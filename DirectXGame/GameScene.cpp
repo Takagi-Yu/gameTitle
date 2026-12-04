@@ -34,6 +34,7 @@ void GameScene::Initialize() {
 
 	// カメラ初期化
 	camera_.Initialize();
+	attackCamera_.Initialize();
 	fade_ = new Fade();
 	fade_->Initialize();
 	fade_->Start(Fade::Status::FadeIn, 1.0f);
@@ -66,11 +67,13 @@ void GameScene::Initialize() {
 	// プレイヤーモデル
 	player_model_ = Model::CreateFromOBJ("player");
 	Vector3 playerPosition = mapChipField_->GetMapChipPositionByIndex(2, 18);
+	playerAttack_model_ = Model::CreateFromOBJ("playerAttack");
+	Vector3 playerAttackPosition = mapChipField_->GetMapChipPositionByIndex(2, 18);
 
 	// 02_07 スライド5枚目
 	player_->SetMapChipField(mapChipField_);
 
-	player_->Initialize(player_model_, &camera_, playerPosition);
+	player_->Initialize(player_model_, &camera_, playerPosition, playerAttack_model_, &attackCamera_,playerAttackPosition);
 
 	// 02_06カメラコントローラ スライド13枚目
 	CController_ = new CameraController(); // 生成
@@ -127,12 +130,12 @@ void GameScene::Update() {
 		skydome_->Update();
 		CController_->Update();
 
-#ifdef _DEBUG
-		if (Input::GetInstance()->TriggerKey(DIK_SPACE)) {
-			// フラグをトグル
-			isDebugCameraActive_ = !isDebugCameraActive_;
-		}
-#endif
+//#ifdef _DEBUG
+//		if (Input::GetInstance()->TriggerKey(DIK_SPACE)) {
+//			// フラグをトグル
+//			isDebugCameraActive_ = !isDebugCameraActive_;
+//		}
+//#endif
 
 		// カメラの処理
 		if (isDebugCameraActive_) {

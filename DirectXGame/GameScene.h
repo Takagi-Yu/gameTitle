@@ -62,6 +62,9 @@ private:
 	Player* player_ = nullptr;
 	// プレイヤーモデル
 	KamataEngine::Model* player_model_ = nullptr;
+	// プレイヤーアタックモデル
+	KamataEngine::Model* playerAttack_model_ = nullptr;
+	KamataEngine::Camera attackCamera_;
 
 	// ブロックモデル
 	KamataEngine::Model* block_model_ = nullptr;
