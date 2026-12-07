@@ -75,6 +75,18 @@ void GameScene::Initialize() {
 
 	player_->Initialize(player_model_, &camera_, playerPosition, playerAttack_model_, &attackCamera_,playerAttackPosition);
 
+	// 敵
+	enemy_ = new Enemy();
+
+	// 敵モデル
+	enemy_model_ = Model::CreateFromOBJ("enemy");
+	Vector3 enemyPosition = mapChipField_->GetMapChipPositionByIndex(15, 18);
+
+	// 02_07 スライド5枚目
+	enemy_->SetMapChipField(mapChipField_);
+
+	enemy_->Initialize(enemy_model_, &camera_, enemyPosition);
+
 	// 02_06カメラコントローラ スライド13枚目
 	CController_ = new CameraController(); // 生成
 	CController_->Initialize(&camera_);    // 初期化
@@ -127,6 +139,7 @@ void GameScene::Update() {
 	case Phase::kPlay:
 
 		player_->Update();
+		enemy_->Update();
 		skydome_->Update();
 		CController_->Update();
 
@@ -204,6 +217,8 @@ void GameScene::Draw() {
 		skydome_->Draw();
 
 		player_->Draw();
+
+		enemy_->Draw();
 
 		// ブロックの描画
 		for (std::vector<WorldTransform*>& worldTransformBlockLine : worldTransformBlocks_) {
