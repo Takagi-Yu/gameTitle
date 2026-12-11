@@ -4,6 +4,7 @@
 #include "KamataEngine.h"
 #include "MapChipField.h"
 #include "Player.h"
+#include "Enemy.h"
 #include "skydome.h"
 #include <vector>
 
@@ -62,6 +63,14 @@ private:
 	Player* player_ = nullptr;
 	// プレイヤーモデル
 	KamataEngine::Model* player_model_ = nullptr;
+	// プレイヤーアタックモデル
+	KamataEngine::Model* playerAttack_model_ = nullptr;
+	KamataEngine::Camera attackCamera_;
+
+	//  敵
+	Enemy* enemy_ = nullptr;
+	// 敵モデル
+	KamataEngine::Model* enemy_model_ = nullptr;
 
 	// ブロックモデル
 	KamataEngine::Model* block_model_ = nullptr;

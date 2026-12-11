@@ -8,17 +8,37 @@
 #include <cassert>
 #include <numbers>
 
-void Player::Initialize(Model* model, Camera* camera, const Vector3& position) {
+void Player::Initialize(Model* model, Camera* camera, const Vector3& position, Model* attackModel, Camera* attackCamera,const Vector3& attackPosition) {
 
 	assert(model);
+	assert(attackModel);
 	// モデル
 	model_ = model;
+	attackModel_ = attackModel;
 
 	worldTransform_.Initialize();
 	worldTransform_.translation_ = position;
 	worldTransform_.rotation_.y = std::numbers::pi_v<float> / 2.0f;
 
+	attackWorldTransform_.Initialize();
+	attackWorldTransform_.translation_ = attackPosition;
+	attackWorldTransform_.rotation_.y = std::numbers::pi_v<float> / 2.0f;
+
+
+	attackCamera_ = attackCamera;
 	camera_ = camera;
+}
+
+void Player::Attack() {
+	if (Input::GetInstance()->TriggerKey(DIK_SPACE)) {
+		isAttack_ = true;
+  		attackWorldTransform_.translation_ = worldTransform_.translation_;
+	}
+
+	if (isAttack_) {
+		attackWorldTransform_.translation_.x += attackSpeed_;
+
+	}
 }
 
 // 移動入力(02_07 スライド10枚目)
@@ -373,6 +393,8 @@ void Player ::Update() {
 	// 移動入力(02_07 スライド10枚目)
 	InputMove();
 
+	Attack();
+
 	// 衝突情報を初期化(02_07 スライド13枚目)
 	CollisionMapInfo collisionMapInfo = {};
 	collisionMapInfo.move = velocity_;
@@ -395,37 +417,6 @@ void Player ::Update() {
 
 	// 接地判定
 	UpdateOnGround(collisionMapInfo);
-	/*
-	    //02_08 スライド22枚目まで実装したら
-	    //（↑でUpdateOnGround関数実装したら）コメントアウト
-
-	    //移動
-	    bool landing = false;
-
-	    // 下降あり？
-	    if (velocity_.y < 0) {
-	        // Y座標が地面以下になったら着地
-	        if (worldTransform_.translation_.y <= 1.0f) {
-	            landing = true;
-	        }
-	    }
-
-	    // 接地判定
-	    if (onGround_) {
-	        // ジャンプ開始
-	        if (velocity_.y > 0.0f) {
-	            onGround_ = false;
-	        }
-	    }else {
-	        // 着地
-	        if (landing) {
-	            worldTransform_.translation_.y = 1.0f;
-	            velocity_.x *= (1.0f - kAttenuation);
-	            velocity_.y  = 0.0f;
-	            onGround_    = true;
-	        }
-	    }
-	*/
 	// 旋回制御
 	if (turnTimer_ > 0.0f) {
 		// タイマーを進める
@@ -440,10 +431,16 @@ void Player ::Update() {
 
 	// ワールド行列更新（アフィン変換～DirectXに転送）
 	WorldTransformUpdate(worldTransform_);
+	WorldTransformUpdate(attackWorldTransform_);
 }
 
 void Player::Draw() {
 
 	// モデル描画
 	model_->Draw(worldTransform_, *camera_);
+	// モデル描画
+	if (isAttack_) {
+	   attackModel_->Draw(attackWorldTransform_, *camera_);
+	}
 }
+
