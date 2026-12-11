@@ -13,7 +13,7 @@ void Enemy::Initialize(Model* model, Camera* camera, const Vector3& position) {
 	worldTransform_.translation_ = position;
 
 
-	speed_ = {0.02f, 0.06f};
+	speed_ = {0.04f, 0.06f};
 
 }
 
